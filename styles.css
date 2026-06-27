@@ -1191,35 +1191,31 @@ a:focus-visible {
     justify-self: end;
   }
 
-  .site-nav,
-  .header-actions {
-    display: none;
-  }
-
-  .site-nav.open {
+  .site-nav {
     align-items: flex-start;
     background:
       linear-gradient(180deg, rgba(6, 36, 29, 0.98), rgba(10, 53, 43, 0.98));
     display: flex;
     flex-direction: column;
     gap: 0;
-    grid-column: 1 / -1;
     inset: 78px 0 0;
     justify-content: flex-start;
-    padding: 34px 24px 150px;
-    position: fixed;
-    z-index: 1200;
-  }
-
-  .site-nav {
     opacity: 0;
+    overflow-y: auto;
+    padding: 34px 24px 150px;
+    pointer-events: none;
+    position: fixed;
     transform: translateY(-8px);
-    transition: opacity var(--motion-medium) var(--motion-ease), transform var(--motion-medium) var(--motion-ease);
+    transition: opacity var(--motion-medium) var(--motion-ease), transform var(--motion-medium) var(--motion-ease), visibility var(--motion-medium) var(--motion-ease);
+    visibility: hidden;
+    z-index: 1200;
   }
 
   .site-nav.open {
     opacity: 1;
+    pointer-events: auto;
     transform: translateY(0);
+    visibility: visible;
   }
 
   .site-nav.open a {
@@ -1233,17 +1229,28 @@ a:focus-visible {
     display: none;
   }
 
-  .header-actions.open {
+  .header-actions {
     bottom: 24px;
     display: grid;
     gap: 10px;
-    grid-column: 1 / -1;
     grid-template-columns: 1fr 1fr;
     left: 24px;
+    opacity: 0;
+    pointer-events: none;
     position: fixed;
     right: 24px;
+    transform: translateY(8px);
+    transition: opacity var(--motion-medium) var(--motion-ease), transform var(--motion-medium) var(--motion-ease), visibility var(--motion-medium) var(--motion-ease);
+    visibility: hidden;
     z-index: 1300;
+  }
+
+  .header-actions.open {
     animation: mobileActionsIn var(--motion-medium) var(--motion-ease) both;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    visibility: visible;
   }
 
   .hero-inner,

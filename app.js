@@ -902,11 +902,15 @@ function bindMenu() {
   const nav = document.querySelector("[data-nav]");
   const actions = document.querySelector(".header-actions");
   if (!button || !nav || !actions) return;
+  nav.setAttribute("aria-hidden", "true");
+  actions.setAttribute("aria-hidden", "true");
   button.addEventListener("click", () => {
     const open = button.getAttribute("aria-expanded") !== "true";
     button.setAttribute("aria-expanded", String(open));
     nav.classList.toggle("open", open);
     actions.classList.toggle("open", open);
+    nav.setAttribute("aria-hidden", String(!open));
+    actions.setAttribute("aria-hidden", String(!open));
     document.body.classList.toggle("nav-open", open);
   });
 }
@@ -919,6 +923,8 @@ function closeMenu() {
   button.setAttribute("aria-expanded", "false");
   nav.classList.remove("open");
   actions.classList.remove("open");
+  nav.setAttribute("aria-hidden", "true");
+  actions.setAttribute("aria-hidden", "true");
   document.body.classList.remove("nav-open");
 }
 
